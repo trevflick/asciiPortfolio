@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>articles</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+<div class="ascii-container">
+  <pre class="ascii-diamond"></pre>
+</div>
+
+<pre>
+$ ls favorite_wikipedia_articles_july_2026
+</pre>
+
+<div id="articleList" class="article-list"></div>
+
+<pre>
+$ Type 'cd' to go back
+</pre>
+
+<div class="terminal-input">
+  <span>$ </span><input type="text" id="terminalInput" autocomplete="off" autofocus>
+</div>
+
+<script src="assets/js/script.js"></script>
+<script>
+  const articleList = document.getElementById('articleList');
+
+  async function loadArticles() {
+    try {
+      const response = await fetch('assets/media/articles/articles.txt');
+      if (!response.ok) throw new Error('Unable to load articles file');
+
+      const text = await response.text();
+      const lines = text.split(/\n/).map((line) => line.trim()).filter(Boolean);
+
+      if (!lines.length) {
+        articleList.innerHTML = '<p class="article-empty">No articles yet. Add one per line as: Title | https://example.com</p>';
+        return;
+      }
+
+      articleList.innerHTML = lines
+        .map((line) => {
+          const pipeMatch = line.match(/^(.*?)\s*\|\s*(https?:\/\/\S+)$/i);
+          if (pipeMatch) {
+            return `<a href="${pipeMatch[2].trim()}" target="_blank" rel="noopener">${pipeMatch[1].trim() || 'Untitled article'}</a>`;
+          }
+
+          const urlMatch = line.match(/(https?:\/\/\S+)/i);
+          if (urlMatch) {
+            return `<a href="${urlMatch[1]}" target="_blank" rel="noopener">${line.replace(urlMatch[1], '').trim() || 'Untitled article'}</a>`;
+          }
+
+          return `<a href="#">${line}</a>`;
+        })
+        .join('<br>');
+    } catch (error) {
+      articleList.innerHTML = '<p class="article-empty">Could not load articles yet.</p>';
+    }
+  }
+
+  loadArticles();
+</script>
+
+<style>
+pre {
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.article-list {
+  text-align: left;
+  margin: 1rem auto;
+  max-width: 70%;
+  line-height: 1.6;
+}
+
+.article-empty {
+  font-style: italic;
+}
+
+.terminal-input {
+  font-family: 'Alpha Lyrae', monospace;
+  margin-top: 1rem;
+}
+
+input {
+  background: none;
+  border: none;
+  color: black;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  width: 50%;
+}
+</style>
+
+</body>
+</html>
