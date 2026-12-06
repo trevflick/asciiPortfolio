@@ -84,3 +84,18 @@ body {
     text-decoration: underline;
     cursor: pointer;
   }
+
+  .profile-section {
+    margin-top: 1rem;
+  }
+
+  .profile-divider {
+    margin-bottom: 0.75rem;
+  }
+
+  .profile-photo {
+    display: block;
+    width: 160px;
+    max-width: 40vw;
+    height: auto;
+  }
