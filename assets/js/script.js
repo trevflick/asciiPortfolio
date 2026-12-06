@@ -72,15 +72,14 @@ const waveDiamond = [
   ];  
 
 setInterval(() => {
-  const asciiTop = document.querySelector('.ascii-top');
   const asciiBottom = document.querySelector('.ascii-bottom');
   const asciiGuy = document.querySelector('.ascii-guy');
   const asciiHeart = document.querySelector('.ascii-heart');
   const asciiDiamond = document.querySelector('.ascii-diamond');
 
-  if (asciiTop) {
-    asciiTop.innerText = symbols[index % symbols.length];
-  }
+  document.querySelectorAll('.ascii-top').forEach((element) => {
+    element.innerText = symbols[index % symbols.length];
+  });
   if (asciiBottom) {
     asciiBottom.innerText = symbols[(index + 1) % symbols.length];
   }
