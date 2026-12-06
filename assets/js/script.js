@@ -110,15 +110,18 @@ if (input) {
     if (e.key === 'Enter') {
       const command = input.value.trim();
       
-      if (command === 'cd') {
-        // check if current page is ascii_room_about.html
-        if (window.location.pathname.includes('ascii_room_about')) {
-          window.location.href = 'ascii_room.html';
+      if (!command && window.location.pathname.includes('things_i_like.html')) {
+        window.location.href = links[selectedIndex].href;
+      } else if (command === 'cd') {
+        if (window.location.pathname.includes('articles.html')) {
+          window.location.href = 'things_i_like.html';
         } else {
           window.location.href = 'index.html';
         }
       } else {
-        alert('command not found: ' + command);
+        if (command) {
+          alert('command not found: ' + command);
+        }
       }
       
       input.value = '';
